@@ -7,7 +7,7 @@ tags: [overview]
 
 # Rotorcraft
 
-## 1.3.0 — built 2026-10-22, not released (fuel on the dial, D-0006; on Vanilla Wheels 1.18.3)
+## 1.3.0 — released 2026-10-22 in pack 1.92.0 (fuel on the dial, D-0006; on Vanilla Wheels 1.18.3)
 
 From Rusty's friends' asks, 2026-10-22:
 - **The dial's rim is the fuel gauge** (D-0006, Rusty's pick: an arc on the dial, in both views):
@@ -20,6 +20,8 @@ From Rusty's friends' asks, 2026-10-22:
   1.16.0 since 1.2.1; the pack's own newer Vanilla Wheels won.
 - Release gate (`clean build --no-build-cache`, booth in software on `:7`) green: 43 JUnit, 37
   GameTests, 21 booth checks. Not seen: the rim in Rusty's eyes, a real Space off a lift.
+
+Released on Rusty's "Looks good, release", tag `v1.3.0` at `d2c0849`, the release gate green on that code; sha1 `d6cca1d9` on GitHub and on the server (the server repo's `knowledge/releases/pack-1.92.0.md`). Bobandy_ online: the two-minute warning, the restart at its end, 20.000 TPS.
 
 ## 1.2.1 — released 2026-10-12 in pack 1.85.0 (on Vanilla Wheels 1.16.0: seats kept, a crew across a logout)
 
