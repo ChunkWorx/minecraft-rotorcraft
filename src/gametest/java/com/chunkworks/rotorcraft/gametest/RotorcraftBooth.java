@@ -350,10 +350,26 @@ public final class RotorcraftBooth {
             verdict("a Shift of about two thirds of a second brings the lever from the top into its detent",
                     () -> Math.abs(at - Flight.HOVER) <= FlightFeel.controls().detent() + 1e-9 ? null : "lever " + at);
             shoot(mc, "booth-collective-detent");
+            int full = dial(mc, FUEL_LIT), low = dial(mc, FUEL_LOW);
+            verdict("on a full tank the dial's rim is lit green its whole way", () -> full >= 20 && low == 0 ? null : "green " + full + ", red " + low);
             Aircraft a = client(mc, flown);
             hover = a == null ? Double.NaN : a.getY();
+            // A fifth of a tank: the rim shows what is left in red.
+            onServer(mc, sp -> {
+                if (sp.serverLevel().getEntity(flown) instanceof Aircraft f) {
+                    f.setFuel(f.tank().capacity() / 5);
+                }
+            });
         }));
         s.add(new Step(t += 40, () -> {
+            int full = dial(mc, FUEL_LIT), low = dial(mc, FUEL_LOW);
+            shoot(mc, "booth-fuel-low");
+            verdict("on a fifth of a tank the rim is lit red a fifth of its way", () -> full == 0 && low >= 2 && low <= 10 ? null : "green " + full + ", red " + low);
+            onServer(mc, sp -> {
+                if (sp.serverLevel().getEntity(flown) instanceof Aircraft f) {
+                    f.setFuel(f.tank().capacity());
+                }
+            });
             mc.options.hideGui = true;
             Aircraft a = client(mc, flown);
             double y = a == null ? Double.NaN : a.getY();
@@ -419,6 +435,38 @@ public final class RotorcraftBooth {
     private static boolean olive(int rgb) {
         int r = rgb >> 16 & 0xFF, g = rgb >> 8 & 0xFF, b = rgb & 0xFF;
         return g > 30 && g < 140 && g > b + 8 && Math.abs(r - g) < 20;
+    }
+
+    /** The dial's rim colours, as devtools/art/gauge.py draws them. */
+    private static final int FUEL_LIT = 0x7AD660, FUEL_LOW = 0xE84034;
+
+    /** effects: returns the GUI scale: one GUI pixel is this many screen pixels a side */
+    private static int guiScale(Minecraft mc) {
+        return (int) Math.round(mc.getWindow().getGuiScale());
+    }
+
+    /**
+     * effects: returns how many GUI pixels within the collective dial's square over the hotbar are
+     * {@code colour} within a few steps a channel (the rim is some 28 of them); the dial is drawn at
+     * full alpha, so its colours reach the frame as drawn
+     */
+    private static int dial(Minecraft mc, int colour) {
+        int scale = guiScale(mc);
+        try (NativeImage image = Screenshot.takeScreenshot(mc.getMainRenderTarget())) {
+            int w = image.getWidth(), h = image.getHeight();
+            int cx = w / 2, cy = h - 37 * scale + (mc.gameMode != null && !mc.gameMode.hasExperience() ? 7 * scale : 0);
+            int n = 0;
+            for (int y = Math.max(0, cy - 10 * scale); y < Math.min(h, cy + 10 * scale); y++) {
+                for (int x = cx - 10 * scale; x < cx + 10 * scale; x++) {
+                    int abgr = image.getPixelRGBA(x, y);
+                    int r = abgr & 0xFF, g = abgr >> 8 & 0xFF, b = abgr >> 16 & 0xFF;
+                    if (Math.abs(r - (colour >> 16 & 0xFF)) <= 6 && Math.abs(g - (colour >> 8 & 0xFF)) <= 6 && Math.abs(b - (colour & 0xFF)) <= 6) {
+                        n++;
+                    }
+                }
+            }
+            return n / (scale * scale);
+        }
     }
 
     /** effects: returns how many pixels of the frame's middle (rows 15..85 %, columns 10..90 %) satisfy {@code test} */

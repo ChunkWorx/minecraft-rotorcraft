@@ -262,6 +262,12 @@ public class Aircraft extends Vehicle {
         flight = flight.withCollective(lever);
     }
 
+    /** effects: a climb asked for lets it go off the lift that built it (Vanilla Wheels' D-0046): the pilot's up key on their client, a script's on the server */
+    @Override
+    protected boolean leavingTheLift() {
+        return level().isClientSide() ? com.chunkworks.rotorcraft.client.FlightControls.climbing(this) : scripted != null && scripted.lift() > 0;
+    }
+
     @Override
     protected void takeTheWheel() {
         super.takeTheWheel();

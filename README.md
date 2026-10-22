@@ -47,7 +47,11 @@ Controls); G and V are rebound under Rotorcraft.
   the middle (the white tick at the dial's top) it holds the height; above it climbs and below it descends, faster the
   further from the detent. The lever moves slower through the detent, so you feel a held key pass
   it: from the top, about two thirds of a second of Shift sets it there. Taking the controls, you
-  find it in the detent.
+  find it in the detent. The dial's **rim** is the fuel gauge (D-0006): lit from the arc's
+  bottom-left end as far as the tank is full, green, red from a quarter down, in both views, where
+  the dashboard's needle is out of sight from behind.
+- **Off the lift.** An aircraft is built docked on the Mechanic Lift, and climbing lets it go as the
+  throttle does (Vanilla Wheels' D-0046, `leavingTheLift`): Space alone lifts it off the deck.
 - **The stick** tilts the nose further the longer W or S is held (full in a second and a half),
   and it flies at that share of its top speed. Let go and it springs back level and brakes to a
   hover.

@@ -17,3 +17,4 @@ tags: [index]
 | D-0003 | The crop sprayer: fitted by hand, loaded with bone meal, it doses the crops under its boom through the game's own bone meal |
 | D-0004 | A broken aircraft set down from its item stays to be repaired; only a wreck made in the air is packed when it comes down |
 | D-0005 | The collective is a lever that stays where it is let go, holding the height in its detent; the stick tilts further the longer it is held; a gauge; the feel in a client config |
+| D-0006 | The dial's rim is the fuel gauge, green, red from a quarter down, in both views |

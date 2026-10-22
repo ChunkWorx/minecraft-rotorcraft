@@ -33,6 +33,9 @@ shares them), as is *Take the controls*; the hook and the sprayer are under *Rot
   helicopter holds its height; above it climbs and below it descends, faster the further you push.
   The lever slows down as it passes the notch, so it's easy to stop there: from the top, about two
   thirds of a second of Shift. When you get in, it's in the notch.
+- **The dial's rim is your fuel:** green all the way round on a full tank, shrinking as you burn it,
+  red when a quarter is left. It's there in first and third person.
+- **A helicopter built on a lift lifts off it with Space.**
 - **W and S tilt the nose further the longer you hold them**, and the helicopter goes faster. Let
   go and it levels out and slows to a hover.
 - **Pulling the lever all the way down always lands softly.** It slows down by itself near the

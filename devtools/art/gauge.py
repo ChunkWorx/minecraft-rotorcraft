@@ -1,7 +1,9 @@
 """The collective's dial, as code (D-0005): a round housing on a pedestal with the rotor seen from
 above inside it, and a horseshoe arc around it, open at the bottom, lit orange from its bottom-left
 end up to the lever, as a throttle's; the detent a white tick at twelve o'clock, so a fill past the
-tick is a climb. Built as Immersive Aircraft's engine dial is and drawn where it draws it, 18 by 18
+tick is a climb. The rim around the arc is the fuel gauge (Rusty's friends, 2026-10-22: no fuel to be
+seen in third person, where the dashboard's needle is out of view): lit from the same bottom-left
+end as far as the tank is full, green, red from a quarter down. Built as Immersive Aircraft's engine dial is and drawn where it draws it, 18 by 18
 GUI pixels (Rusty, 2026-10-10: "I like the circular throttle bar from immersive aircraft more"; of
 the two colourings shown him, the throttle's over green-up amber-down); the pixels are ours.
 
@@ -11,7 +13,8 @@ the two colourings shown him, the throttle's over green-up amber-down); the pixe
 The sheet, src/main/resources/assets/rotorcraft/textures/gui/collective.png, is a grid of 18-pixel
 frames, NINE a row: frames 0..LEVELS-1 are the housing and the arc with the lever at step i of
 LEVELS-1 (the detent's middle is the middle step), frames LEVELS..LEVELS+ROTOR-1 the rotor's blades
-turned by i * 180/ROTOR degrees, on a clear ground. CollectiveGauge reads the same three numbers.
+turned by i * 180/ROTOR degrees, frames LEVELS+ROTOR..LEVELS+ROTOR+FUEL-1 the rim lit to i/(FUEL-1)
+of a full tank, each on a clear ground. CollectiveGauge reads the same four numbers.
 """
 import math
 import sys
@@ -23,6 +26,8 @@ SIZE = 18
 COLUMNS = 9
 LEVELS = 41          # lever steps, 0 the bottom, 20 the detent's middle, 40 the top
 ROTOR = 8            # rotor frames over half a turn (two blades)
+FUEL = 21            # fuel steps, 0 an empty tank, 20 a full one; LOW and under drawn red
+LOW = 5
 SPAN = 135.0         # the arc runs from -SPAN (lever at the bottom) to +SPAN degrees (the top), 0 at twelve o'clock
 
 OUTLINE = (20, 22, 25, 255)
@@ -38,6 +43,8 @@ FACE_RING = (38, 42, 47, 255)
 BLADE = (206, 210, 216, 255)
 BLADE_SHADE = (150, 155, 162, 255)
 HUB = (96, 102, 110, 255)
+FUEL_LIT = (122, 214, 96, 255)
+FUEL_LOW = (232, 64, 52, 255)
 
 ROOT = Path(__file__).resolve().parents[2]
 SHEET = ROOT / 'src/main/resources/assets/rotorcraft/textures/gui/collective.png'
@@ -118,8 +125,24 @@ def rotor(frame):
     return im
 
 
+def fuel(step):
+    """The rim lit from its bottom-left end to step {@code step} of FUEL - 1 (a full tank lights all of
+    it), over the dial's own rim pixels: green, red at LOW and under; the detent's white tick is left
+    to show through."""
+    im = Image.new('RGBA', (SIZE, SIZE), (0, 0, 0, 0))
+    px = im.load()
+    upto = (step / (FUEL - 1) - 0.5) * 2 * SPAN
+    colour = FUEL_LOW if step <= LOW else FUEL_LIT
+    for y in range(SIZE):
+        for x in range(SIZE):
+            r, a = polar(x, y)
+            if 8.35 <= r < 9.15 and abs(a) <= SPAN and abs(a) > 7 and step > 0 and a <= upto:
+                px[x, y] = colour
+    return im
+
+
 def sheet():
-    frames = [dial(i) for i in range(LEVELS)] + [rotor(i) for i in range(ROTOR)]
+    frames = [dial(i) for i in range(LEVELS)] + [rotor(i) for i in range(ROTOR)] + [fuel(i) for i in range(FUEL)]
     rows = -(-len(frames) // COLUMNS)
     out = Image.new('RGBA', (COLUMNS * SIZE, rows * SIZE), (0, 0, 0, 0))
     for i, f in enumerate(frames):
@@ -132,7 +155,7 @@ def frame(im, i):
 
 
 def mock(screenshot, out):
-    """Three states of the dial (descending, in the detent, climbing) laid where the game draws it on
+    """Three states of the dial (descending on a low tank, in the detent at two thirds, climbing full) laid where the game draws it on
     a 1280 by 720 booth screenshot at GUI scale 3, creative (no experience bar), each crop at three times."""
     s = sheet()
     base = Image.open(screenshot).convert('RGBA')
@@ -140,10 +163,11 @@ def mock(screenshot, out):
     gw, gh = base.width // scale, base.height // scale
     cx, cy = gw // 2, gh - 37 + 7
     crops = []
-    for step, turn in ((8, 1), (20, 3), (33, 6)):
+    for step, turn, tank in ((8, 1, 4), (20, 3, 13), (33, 6, 20)):
         im = base.copy()
         layer = Image.new('RGBA', (SIZE, SIZE), (0, 0, 0, 0))
         layer.alpha_composite(frame(s, step))
+        layer.alpha_composite(frame(s, LEVELS + ROTOR + tank))
         layer.alpha_composite(frame(s, LEVELS + turn))
         big = layer.resize((SIZE * scale, SIZE * scale), Image.NEAREST)
         im.alpha_composite(big, ((cx - SIZE // 2) * scale, (cy - SIZE // 2) * scale))

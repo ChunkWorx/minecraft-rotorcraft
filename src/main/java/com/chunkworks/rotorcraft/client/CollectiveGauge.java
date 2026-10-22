@@ -32,15 +32,18 @@ import net.minecraft.resources.ResourceLocation;
  * its bottom-left end up to the lever, a white tick at twelve o'clock its detent. Built as Immersive
  * Aircraft's engine dial is and drawn where it draws it, centred over the hotbar between the hearts
  * and the hunger bar (Rusty, 2026-10-10: "I like the circular throttle bar from immersive aircraft
- * more"). Its frames are devtools/art/gauge.py's. Only the pilot's client knows the lever (it flies
- * the aircraft), so only the pilot sees it.
+ * more"). Its rim is the fuel gauge, lit from the same end as far as the tank is full, red from a
+ * quarter down (Rusty's friends, 2026-10-22: no fuel to be seen in third person, where the
+ * dashboard's needle is out of view; Rusty: on the dial, in both views). Its frames are
+ * devtools/art/gauge.py's. Only the pilot's client knows the lever (it flies the aircraft), so only
+ * the pilot sees it.
  */
 public final class CollectiveGauge {
     private CollectiveGauge() {}
 
     private static final ResourceLocation SHEET = Rotorcraft.id("textures/gui/collective.png");
-    /** The sheet's layout, as gauge.py draws it: frames of SIZE pixels, COLUMNS a row; LEVELS dial frames, then ROTOR rotor frames. */
-    private static final int SIZE = 18, COLUMNS = 9, LEVELS = 41, ROTOR = 8, WIDTH = SIZE * COLUMNS, HEIGHT = SIZE * 6;
+    /** The sheet's layout, as gauge.py draws it: frames of SIZE pixels, COLUMNS a row; LEVELS dial frames, then ROTOR rotor frames, then FUEL rim frames. */
+    private static final int SIZE = 18, COLUMNS = 9, LEVELS = 41, ROTOR = 8, FUEL = 21, WIDTH = SIZE * COLUMNS, HEIGHT = SIZE * 8;
     /** The dial's centre over the screen's bottom, as Immersive Aircraft's; seven lower with no experience bar (creative). */
     private static final int RISE = 37, NO_XP_DROP = 7;
 
@@ -58,8 +61,11 @@ public final class CollectiveGauge {
         int blades = LEVELS + Math.floorMod((long) Math.floor(a.rotorAngle(delta.getGameTimeDeltaPartialTick(false)) / Aircraft.SPIN), ROTOR);
         int x = g.guiWidth() / 2 - SIZE / 2;
         int y = g.guiHeight() - RISE - SIZE / 2 + (mc.gameMode != null && !mc.gameMode.hasExperience() ? NO_XP_DROP : 0);
+        // The rim: a step lit for every twentieth of the tank begun, so a drop left still shows red and only an empty tank none.
+        int tank = LEVELS + ROTOR + (int) Math.ceil(Math.max(0.0, Math.min(1.0, a.fuelFraction())) * (FUEL - 1));
         RenderSystem.enableBlend();
         blitFrame(g, level, x, y);
+        blitFrame(g, tank, x, y);
         blitFrame(g, blades, x, y);
         RenderSystem.disableBlend();
     }

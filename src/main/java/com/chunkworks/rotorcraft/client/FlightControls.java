@@ -52,6 +52,12 @@ public final class FlightControls {
         return new FlightInput(forward, turn, lift, powered, onGround, clearance);
     }
 
+    /** effects: returns whether the local player flies {@code aircraft} and holds its up key */
+    public static boolean climbing(Aircraft aircraft) {
+        LocalPlayer player = Minecraft.getInstance().player;
+        return player != null && aircraft.getControllingPassenger() == player && Keys.lift() > 0;
+    }
+
     /** effects: tells the server the speed when it changed, as a car's client does */
     public static void report(Aircraft aircraft, Flight flight, FlightInput in) {
         float speed = (float) flight.speed();

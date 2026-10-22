@@ -7,6 +7,20 @@ tags: [overview]
 
 # Rotorcraft
 
+## 1.3.0 — built 2026-10-22, not released (fuel on the dial, D-0006; on Vanilla Wheels 1.18.3)
+
+From Rusty's friends' asks, 2026-10-22:
+- **The dial's rim is the fuel gauge** (D-0006, Rusty's pick: an arc on the dial, in both views):
+  green to the tank's level from the arc's bottom-left end, red from a quarter down. `gauge.py` draws
+  it; the sheet is eight rows now. Booth: green all round on a full tank, a red sixth at a fifth.
+- **Space lifts an aircraft off the lift that built it** (`leavingTheLift`, Vanilla Wheels' D-0046):
+  every helicopter is born docked, and only W had let it go.
+- It requires and nests **Vanilla Wheels 1.18.3** (`[1.18.3,2.0)`): items used aboard, the rotor loop
+  heard at its own range, the lift building the Chinook (its D-0045, D-0046). Rotorcraft had nested
+  1.16.0 since 1.2.1; the pack's own newer Vanilla Wheels won.
+- Release gate (`clean build --no-build-cache`, booth in software on `:7`) green: 43 JUnit, 37
+  GameTests, 21 booth checks. Not seen: the rim in Rusty's eyes, a real Space off a lift.
+
 ## 1.2.1 — released 2026-10-12 in pack 1.85.0 (on Vanilla Wheels 1.16.0: seats kept, a crew across a logout)
 
 No code of its own changes. It nests Vanilla Wheels 1.16.0 (`[1.16,2.0)`, its D-0038) and requires it,
