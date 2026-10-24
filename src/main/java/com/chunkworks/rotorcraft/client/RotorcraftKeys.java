@@ -1,6 +1,6 @@
 /*
  * Rotorcraft - a rotorcraft protocol, layered on Vanilla Wheels.
- * Copyright (C) 2026 Rusty Shackleford and nfx
+ * Copyright (C) 2026 Chunkworks
  *
  * This program is free software: you can redistribute it and/or modify it
  * under the terms of the GNU Affero General Public License as published by
@@ -26,7 +26,7 @@ import net.neoforged.neoforge.client.settings.IKeyConflictContext;
 import org.lwjgl.glfw.GLFW;
 
 /**
- * An aircraft's own keys, Immersive Aircraft's defaults (Rusty's call): G works the hook and V the
+ * An aircraft's own keys, Immersive Aircraft's defaults: G works the hook and V the
  * crop sprayer. They live only aboard an aircraft, in a context of their own. Up (Space), Down
  * (Left Shift) and Get out (R) are Vanilla Wheels' since 1.1.0 (its D-0031), shared with every
  * body that moves in three dimensions; the stick and the pedals are the movement keys, as in a car.

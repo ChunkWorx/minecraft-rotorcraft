@@ -185,4 +185,4 @@ manager, so run the booth on its own X server (a Xephyr), never on a desktop.
 
 ## Licence
 
-AGPL-3.0-or-later. Copyright 2026 Rusty Shackleford and nfx.
+AGPL-3.0-or-later. Copyright 2026 Chunkworks.

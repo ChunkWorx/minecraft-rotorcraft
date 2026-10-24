@@ -1,6 +1,6 @@
 /*
  * Rotorcraft - a rotorcraft protocol, layered on Vanilla Wheels.
- * Copyright (C) 2026 Rusty Shackleford and nfx
+ * Copyright (C) 2026 Chunkworks
  *
  * This program is free software: you can redistribute it and/or modify it
  * under the terms of the GNU Affero General Public License as published by
@@ -374,7 +374,7 @@ public final class FlightGameTests {
                 .thenSucceed();
     }
 
-    /** Rusty, 2026-10-07, after getting out of the Huey onto its roof: "It should put me on the ground outside of the pilot door". */
+    /** 2026-10-07, after getting out of the Huey onto its roof: "It should put me on the ground outside of the pilot door". */
     @GameTest(template = "airfield", timeoutTicks = 100)
     public void gettingOutStepsDownToTheGroundOutOfTheSeatsOwnDoor(GameTestHelper helper) {
         Rigs.floor(helper, SIZE);

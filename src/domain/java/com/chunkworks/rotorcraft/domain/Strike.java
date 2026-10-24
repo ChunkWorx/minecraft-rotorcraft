@@ -1,6 +1,6 @@
 /*
  * Rotorcraft - a rotorcraft protocol, layered on Vanilla Wheels.
- * Copyright (C) 2026 Rusty Shackleford and nfx
+ * Copyright (C) 2026 Chunkworks
  *
  * This program is free software: you can redistribute it and/or modify it
  * under the terms of the GNU Affero General Public License as published by
@@ -18,7 +18,7 @@
 package com.chunkworks.rotorcraft.domain;
 
 /**
- * What a spinning rotor does to what it touches (Rusty, 2026-10-07: "hit a bird in the blades? It
+ * What a spinning rotor does to what it touches (2026-10-07: "hit a bird in the blades? It
  * gets hurt, possibly killed. You jump into the spinning rotors? Same deal"). The blades sweep
  * their whole disc many times between two ticks, so the disc strikes: a slab
  * {@link #HALF_THICKNESS} either side of the blades' plane, out to their reach. How hard goes with

@@ -7,7 +7,7 @@ issueTrackerURL="https://github.com/the-rusty-shackleford/minecraft-rotorcraft/i
 modId="${mod_id}"
 version="${mod_version}"
 displayName="${mod_name}"
-authors="Rusty Shackleford, nfx"
+authors="Chunkworks"
 description='''
 A rotorcraft protocol, layered on Vanilla Wheels. An aircraft is a datapack
 entry and a mesh: this mod owns the flying -- spool-up, climb, hover, descent,

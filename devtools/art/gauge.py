@@ -1,10 +1,10 @@
 """The collective's dial, as code (D-0005): a round housing on a pedestal with the rotor seen from
 above inside it, and a horseshoe arc around it, open at the bottom, lit orange from its bottom-left
 end up to the lever, as a throttle's; the detent a white tick at twelve o'clock, so a fill past the
-tick is a climb. The rim around the arc is the fuel gauge (Rusty's friends, 2026-10-22: no fuel to be
+tick is a climb. The rim around the arc is the fuel gauge (the players, 2026-10-22: no fuel to be
 seen in third person, where the dashboard's needle is out of view): lit from the same bottom-left
 end as far as the tank is full, green, red from a quarter down. Built as Immersive Aircraft's engine dial is and drawn where it draws it, 18 by 18
-GUI pixels (Rusty, 2026-10-10: "I like the circular throttle bar from immersive aircraft more"; of
+GUI pixels (2026-10-10: "I like the circular throttle bar from immersive aircraft more"; of
 the two colourings shown him, the throttle's over green-up amber-down); the pixels are ours.
 
     uv run --no-project --with pillow python devtools/art/gauge.py

@@ -1,6 +1,6 @@
 /*
  * Rotorcraft - a rotorcraft protocol, layered on Vanilla Wheels.
- * Copyright (C) 2026 Rusty Shackleford and nfx
+ * Copyright (C) 2026 Chunkworks
  *
  * This program is free software: you can redistribute it and/or modify it
  * under the terms of the GNU Affero General Public License as published by
@@ -22,7 +22,7 @@ import com.chunkworks.vanillawheels.domain.Crash;
 /**
  * How a rotorcraft moves: its state one tick to the next under a pilot's {@link FlightInput} and an
  * {@link Airframe}. An arcade helicopter: the rotor spools up before it will climb; the collective
- * is a lever that the Up and Down keys move and that stays where it is let go (Rusty, 2026-10-10,
+ * is a lever that the Up and Down keys move and that stays where it is let go (2026-10-10,
  * after Immersive Aircraft's engine target): in its detent at the middle it holds the height, and
  * above or below it the climb or the descent grows with how far it is from the detent. The stick
  * tilts the nose further the longer it is held, a tap creeping and a held key full speed, and let

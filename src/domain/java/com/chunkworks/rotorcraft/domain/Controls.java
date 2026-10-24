@@ -1,6 +1,6 @@
 /*
  * Rotorcraft - a rotorcraft protocol, layered on Vanilla Wheels.
- * Copyright (C) 2026 Rusty Shackleford and nfx
+ * Copyright (C) 2026 Chunkworks
  *
  * This program is free software: you can redistribute it and/or modify it
  * under the terms of the GNU Affero General Public License as published by
@@ -18,7 +18,7 @@
 package com.chunkworks.rotorcraft.domain;
 
 /**
- * How the pilot's keys move the collective lever and the stick (Rusty, 2026-10-10): the lever's
+ * How the pilot's keys move the collective lever and the stick (2026-10-10): the lever's
  * travel a tick with its key held, the half-width of its detent at the middle and its travel a tick
  * through it; the stick's tilt gained a tick with its key held and shed a tick let go; and whether
  * the stick stays where it is let go, as the lever does (a cruise: tilted, it flies on at its share

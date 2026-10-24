@@ -1,6 +1,6 @@
 /*
  * Rotorcraft - a rotorcraft protocol, layered on Vanilla Wheels.
- * Copyright (C) 2026 Rusty Shackleford and nfx
+ * Copyright (C) 2026 Chunkworks
  *
  * This program is free software: you can redistribute it and/or modify it
  * under the terms of the GNU Affero General Public License as published by
@@ -31,10 +31,10 @@ import net.minecraft.resources.ResourceLocation;
  * pedestal with the rotor turning inside it as the real one turns, and around it an arc lit from
  * its bottom-left end up to the lever, a white tick at twelve o'clock its detent. Built as Immersive
  * Aircraft's engine dial is and drawn where it draws it, centred over the hotbar between the hearts
- * and the hunger bar (Rusty, 2026-10-10: "I like the circular throttle bar from immersive aircraft
+ * and the hunger bar (2026-10-10: "I like the circular throttle bar from immersive aircraft
  * more"). Its rim is the fuel gauge, lit from the same end as far as the tank is full, red from a
- * quarter down (Rusty's friends, 2026-10-22: no fuel to be seen in third person, where the
- * dashboard's needle is out of view; Rusty: on the dial, in both views). Its frames are
+ * quarter down (the players, 2026-10-22: no fuel to be seen in third person, where the
+ * dashboard's needle is out of view; on the dial, in both views). Its frames are
  * devtools/art/gauge.py's. Only the pilot's client knows the lever (it flies the aircraft), so only
  * the pilot sees it.
  */

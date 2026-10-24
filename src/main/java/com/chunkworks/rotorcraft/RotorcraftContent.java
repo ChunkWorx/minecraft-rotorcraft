@@ -1,6 +1,6 @@
 /*
  * Rotorcraft - a rotorcraft protocol, layered on Vanilla Wheels.
- * Copyright (C) 2026 Rusty Shackleford and nfx
+ * Copyright (C) 2026 Chunkworks
  *
  * This program is free software: you can redistribute it and/or modify it
  * under the terms of the GNU Affero General Public License as published by
@@ -98,7 +98,7 @@ public final class RotorcraftContent {
     }
 
     /**
-     * The protocol's own creative tab (Rusty, 2026-10-10: a pane for every mod with recipes): every
+     * The protocol's own creative tab (2026-10-10: a pane for every mod with recipes): every
      * aircraft, then every slung load, each with its chassis, then the Crop Sprayer. Vanilla Wheels
      * leaves them out of its own (its D-0034).
      */
