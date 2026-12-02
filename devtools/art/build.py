@@ -21,7 +21,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT.parent / "tools/bbgen"))
-import bbgen  # noqa: E402  (the shared Blockbench writer: minecraft mods/tools/bbgen)
+import bbgen  # noqa: E402  (the shared Blockbench writer: chunkworx/tools/bbgen)
 
 MAIN_ASSETS = ROOT / "src/main/resources/assets/rotorcraft"
 MAIN_DATA = ROOT / "src/main/resources/data/rotorcraft"
@@ -412,7 +412,7 @@ SOUND_SRC = ROOT / "devtools/art/sounds/src"
 def sounds() -> None:
     """The sprayer's hiss: see devtools/art/sounds/SOURCES.md. Needs ffmpeg and numpy (`--with numpy`)."""
     sys.path.insert(0, str(ROOT.parent / "tools/sound"))
-    import cutlib  # noqa: E402  (the shared cutter: minecraft mods/tools/sound)
+    import cutlib  # noqa: E402  (the shared cutter: chunkworx/tools/sound)
     cutlib.write_ogg(MAIN_ASSETS / "sounds/sprayer.ogg", cutlib.loop(SOUND_SRC / "852533-spraying-noise.ogg", 11.6, 14.8, 0.2, 0.7))
 
 
